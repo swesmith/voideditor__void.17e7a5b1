@@ -202,23 +202,23 @@ export class OffsetRange implements IOffsetRange {
 export class OffsetRangeSet {
 	private readonly _sortedRanges: OffsetRange[] = [];
 
-	public addRange(range: OffsetRange): void {
-		let i = 0;
-		while (i < this._sortedRanges.length && this._sortedRanges[i].endExclusive < range.start) {
-			i++;
-		}
-		let j = i;
-		while (j < this._sortedRanges.length && this._sortedRanges[j].start <= range.endExclusive) {
-			j++;
-		}
-		if (i === j) {
-			this._sortedRanges.splice(i, 0, range);
-		} else {
-			const start = Math.min(range.start, this._sortedRanges[i].start);
-			const end = Math.max(range.endExclusive, this._sortedRanges[j - 1].endExclusive);
-			this._sortedRanges.splice(i, j - i, new OffsetRange(start, end));
-		}
-	}
+ public addRange(range: OffsetRange): void {
+ 	let i = 0;
+ 	while (this._sortedRanges.length && this._sortedRanges[i].endExclusive < range.start) {
+ 		i++;
+ 	}
+ 	let j = i;
+ 	while (this._sortedRanges.length && this._sortedRanges[j].start <= range.endExclusive) {
+ 		j++;
+ 	}
+ 	if (i === j) {
+ 		this._sortedRanges.splice(i, 0, range);
+ 	} else {
+ 		const start = Math.min(range.start, this._sortedRanges[i].start);
+ 		const end = Math.max(range.endExclusive, this._sortedRanges[j - 1].endExclusive);
+ 		this._sortedRanges.splice(i, j - i, new OffsetRange(start, end));
+ 	}
+ }
 
 	public toString(): string {
 		return this._sortedRanges.map(r => r.toString()).join(', ');
